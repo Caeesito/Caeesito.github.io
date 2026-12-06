@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Part 8D: SEO Meta Description & Descriptive Title -->
+    <meta name="description" content="Personal portfolio of Carlos Urbano, Information Technology undergraduate at Florida International University and Frontend/Full-Stack Web Developer.">
+    <title>Carlos Urbano | Web Developer & IT Portfolio</title>
+    <!-- Part 1A: Link External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Part 4C: Accessible Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Part 4A & Part 2A: Semantic Header with Flexbox Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand">Carlos Urbano</a>
+
+            <div class="nav-controls">
+                <!-- Part 6E: Dark/Light Theme Toggle Button -->
+                <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle dark or light theme">
+                    Dark Mode
+                </button>
+
+                <!-- Part 2C, 3C & 4D: Accessible Mobile Dropdown Menu Button -->
+                <button type="button" id="menu-toggle" class="menu-btn" aria-expanded="false" aria-controls="primary-nav">
+                    Menu &#9776;
+                </button>
+            </div>
+
+            <!-- Part 2C & 7C: Responsive Navigation Links -->
+            <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Part 4A & 4C: Main Landmark -->
+    <main id="main-content">
+        <!-- Section 1: Home / Hero Section (Part 2E & 7A) -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow">Information Technology &bull; Florida International University</p>
+                    <h1>Building Fast, Accessible & Modern Web Experiences</h1>
+                    <p class="lead">Hi, I'm <strong>Carlos Urbano</strong>, a junior IT student in Miami, FL, and a remote Web & App Developer specializing in JavaScript, React, PHP, and SQL.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <!-- Part 4B & 8A: Informative JPG Image with Meaningful Alt Text -->
+                    <img src="images/profile.jpg" alt="Portrait of Carlos Urbano, Information Technology undergraduate and web developer in Miami." width="400" height="400" class="profile-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: About Me (Part 7B) -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About Me</h2>
+                <div class="about-card">
+                    <p>I am pursuing a Bachelor of Science in Information Technology at <strong>Florida International University (FIU)</strong>. My academic and professional focus centers on full-stack web development, responsive UI/UX design, web accessibility (WCAG), and performance optimization.</p>
+                    <p>Previously, I contributed as a remote Web Developer at <strong>DTR Destination</strong> and <strong>Tpot Group</strong>, building responsive user interfaces with React.ts, JavaScript (ES6+), HTML5, and CSS3, while integrating PHP and SQL back-end operations. Outside of coding, I compete on the FIU League of Legends esports team, play recreational soccer, and produce independent music.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Technical Skills Table (Part 5D & 5E) -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <h2>Technical Skills & Stack</h2>
+                <p>Core technologies and tools applied across frontend interfaces, back-end databases, and deployment workflows.</p>
+                
+                <!-- Part 3D & 5E: Responsive Table Wrapper -->
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="Technical Skills Table">
+                    <table>
+                        <caption>Summary of Core Development Technologies & Proficiency</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Domain</th>
+                                <th scope="col">Technologies & Tools</th>
+                                <th scope="col">Practical Application</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Frontend Development</td>
+                                <td>HTML5, CSS3, JavaScript (ES6+), TypeScript, React.ts</td>
+                                <td>Mobile-first responsive layouts, DOM manipulation, WCAG accessibility</td>
+                            </tr>
+                            <tr>
+                                <td>Backend & Databases</td>
+                                <td>PHP, SQL, REST APIs, Python, Java</td>
+                                <td>Dynamic data queries, server-side integration, structured data handling</td>
+                            </tr>
+                            <tr>
+                                <td>Version Control & DevOps</td>
+                                <td>Git, GitHub, GitHub Pages, Vercel, VS Code</td>
+                                <td>Branch management, continuous deployment, browser DevTools auditing</td>
+                            </tr>
+                            <tr>
+                                <td>Performance & SEO</td>
+                                <td>Google Lighthouse, Core Web Vitals, Semantic HTML</td>
+                                <td>Asset compression, lazy loading, CLS/LCP optimization, on-page SEO</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Dynamic Projects Gallery (Part 2B, 6G, 6H & 8B) -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header-flex">
+                    <div>
+                        <h2>Featured Projects</h2>
+                        <p>Dynamically rendered from structured JavaScript objects with JSON serialization support.</p>
+                    </div>
+                    <!-- Part 6H: Interactive JSON Data Inspector Toggle -->
+                    <button type="button" id="toggle-json-btn" class="btn btn-secondary">Inspect Project JSON</button>
+                </div>
+
+                <!-- Part 6H: JSON Output Box -->
+                <pre id="json-viewer" class="json-box" hidden aria-live="polite"></pre>
+
+                <!-- Part 2B & 6G: CSS Grid Container Populated via JavaScript Loop -->
+                <div id="projects-grid" class="projects-grid"></div>
+            </div>
+        </section>
+
+        <!-- Section 5: Accessible Contact Form with Validation (Part 5A, 5B, 5C & 6F) -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <h2>Contact & Collaboration</h2>
+                <p>Interested in working together on a web development project or junior software role? Send a message below.</p>
+
+                <form id="contact-form" class="contact-form" novalidate>
+                    <!-- Part 5A & 5C: Name Field (required, minlength, maxlength) -->
+                    <div class="form-group">
+                        <label for="sender-name">Full Name * (3–40 characters)</label>
+                        <input type="text" id="sender-name" name="senderName" required minlength="3" maxlength="40" placeholder="Enter your full name">
+                        <span id="error-name" class="error-text" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Part 5A & 5C: Email Field -->
+                    <div class="form-group">
+                        <label for="sender-email">Email Address *</label>
+                        <input type="email" id="sender-email" name="senderEmail" required placeholder="you@example.com">
+                        <span id="error-email" class="error-text" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Part 5B: Additional Input 1 - Select Dropdown -->
+                    <div class="form-group">
+                        <label for="inquiry-topic">Inquiry Topic *</label>
+                        <select id="inquiry-topic" name="inquiryTopic" required>
+                            <option value="">-- Choose a topic --</option>
+                            <option value="Frontend / Full-Stack Role">Frontend / Full-Stack Role</option>
+                            <option value="Freelance Web Project">Freelance Web Project</option>
+                            <option value="UI/UX & Accessibility Audit">UI/UX & Accessibility Audit</option>
+                            <option value="General Networking">General Networking</option>
+                        </select>
+                        <span id="error-topic" class="error-text" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Part 5B: Additional Input 2 - Date Picker -->
+                    <div class="form-group">
+                        <label for="follow-up-date">Preferred Follow-Up Date *</label>
+                        <input type="date" id="follow-up-date" name="followUpDate" required>
+                        <span id="error-date" class="error-text" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Part 5B & 5C: Additional Input 3 - Pattern Validated Reference Code -->
+                    <div class="form-group">
+                        <label for="ref-code">4-Digit Verification Code * (Numbers only)</label>
+                        <input type="text" id="ref-code" name="refCode" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" placeholder="e.g., 2026">
+                        <span id="error-code" class="error-text" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Part 5B: Additional Input 4 - Radio Button Group -->
+                    <fieldset class="form-group">
+                        <legend>Preferred Contact Method</legend>
+                        <div class="radio-row">
+                            <input type="radio" id="method-email" name="contactMethod" value="Email" checked>
+                            <label for="method-email">Email</label>
+                        </div>
+                        <div class="radio-row">
+                            <input type="radio" id="method-linkedin" name="contactMethod" value="GitHub / LinkedIn">
+                            <label for="method-linkedin">GitHub / LinkedIn</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Part 5A & 5C: Message Textarea -->
+                    <div class="form-group">
+                        <label for="sender-message">Message * (10–500 characters)</label>
+                        <textarea id="sender-message" name="senderMessage" rows="4" required minlength="10" maxlength="500" placeholder="Write your message here..."></textarea>
+                        <span id="error-message" class="error-text" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Part 5B: Additional Input 5 - Checkbox -->
+                    <div class="form-group checkbox-row">
+                        <input type="checkbox" id="consent-check" name="consentCheck" required>
+                        <label for="consent-check">I confirm the details above are accurate for follow-up *</label>
+                    </div>
+                    <span id="error-consent" class="error-text" aria-live="polite"></span>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+
+                <!-- Part 6F: Accessible Form Feedback Output -->
+                <div id="form-feedback" class="feedback-banner" hidden aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Part 4A: Semantic Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Carlos Urbano &bull; COP 3835 Final Portfolio Project &bull; Miami, FL</p>
+            <p><a href="#home">Back to Top &uarr;</a></p>
+        </div>
+    </footer>
+
+    <!-- Part 6A: External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
