@@ -1,0 +1,573 @@
+/* Part 1B, 1C, 1D & 3B: CSS Fundamentals, Box Model & Mobile-First Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0a0a0a;        /* Jet Black default background */
+    --bg-surface: #141414;        /* Elevated card surface */
+    --bg-alt: #101318;            /* Alternate section tint */
+    --text-main: #ffffff;         /* Pure white primary text */
+    --text-muted: #cbd5e1;        /* High-contrast secondary text */
+    --accent: #38bdf8;            /* Sky blue primary accent */
+    --accent-hover: #0ea5e9;      /* Sky blue hover state */
+    --accent-text: #0a0a0a;       /* Dark text on sky-blue buttons */
+    --border-color: #27272a;
+    --focus-ring: #facc15;        /* High-visibility yellow focus ring */
+    --error-color: #f87171;
+    --success-color: #4ade80;
+    --radius: 8px;
+}
+
+/* Part 6E: Light Theme Override Class toggled via JavaScript */
+body.light-theme {
+    --bg-primary: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-alt: #f1f5f9;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --accent-text: #ffffff;
+    --border-color: #cbd5e1;
+    --focus-ring: #2563eb;
+    --error-color: #dc2626;
+    --success-color: #15803d;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Part 4E: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Part 4C & 4D: Accessible Skip Link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* Part 4D: Visible Focus States for All Interactive Controls */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+.table-wrapper:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* Part 2D: Responsive Container */
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Part 2A, 2C & 3C: Mobile-First Header & Collapsible Dropdown Navigation */
+.site-header {
+    background-color: var(--bg-surface);
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    gap: 0.75rem;
+}
+
+.brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.menu-btn,
+.btn-icon {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-btn:hover,
+.btn-icon:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Mobile dropdown hidden by default until toggled */
+.primary-nav {
+    display: none;
+    width: 100%;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.5rem;
+}
+
+.primary-nav.is-open {
+    display: block;
+}
+
+.primary-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.primary-nav a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.primary-nav a:hover {
+    color: var(--accent);
+}
+
+/* Part 2E & 7A: Mobile-First Hero Section */
+.hero-section {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 1rem 0;
+}
+
+.lead {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.hero-media {
+    text-align: center;
+}
+
+/* Part 3D & 8B: Fluid JPG Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.profile-img {
+    width: 260px;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.18);
+}
+
+/* Part 1E & 7E: Reusable Buttons & Sections */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.7rem 1.35rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.section {
+    padding: 3rem 0;
+}
+
+.section-alt {
+    background-color: var(--bg-alt);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+h2 {
+    font-size: 1.75rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--accent);
+}
+
+.about-card {
+    background-color: var(--bg-surface);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+/* Part 5D & 5E: Responsive Skills Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-surface);
+    margin-top: 1.25rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+caption {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* Part 2B & 6G: Mobile-First Projects Grid */
+.section-header-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.project-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-body h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+}
+
+.project-body p {
+    color: var(--text-muted);
+    margin: 0 0 1rem 0;
+    flex: 1;
+}
+
+.tech-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background-color: rgba(56, 189, 248, 0.12);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+    width: fit-content;
+}
+
+.json-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+}
+
+/* Part 5A, 5B & 5E: Accessible Contact Form */
+.contact-form {
+    background-color: var(--bg-surface);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    max-width: 680px;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+label, legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+}
+
+.radio-row,
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.45rem 0;
+}
+
+.radio-row input,
+.checkbox-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+}
+
+.radio-row label,
+.checkbox-row label {
+    margin: 0;
+    font-weight: 400;
+}
+
+.error-text {
+    display: block;
+    color: var(--error-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.3rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.25rem;
+}
+
+.feedback-banner {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--success-color);
+    background-color: rgba(74, 222, 128, 0.1);
+    max-width: 680px;
+}
+
+.feedback-banner.is-error {
+    border-color: var(--error-color);
+    background-color: rgba(248, 113, 113, 0.1);
+}
+
+/* Footer */
+.site-footer {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Part 3B: Tablet Breakpoint (min-width: 768px) */
+@media (min-width: 768px) {
+    .menu-btn {
+        display: none;
+    }
+
+    .primary-nav {
+        display: block;
+        width: auto;
+        border-top: none;
+        padding-top: 0;
+        order: 2;
+    }
+
+    .nav-controls {
+        order: 3;
+    }
+
+    .primary-nav ul {
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+
+    .primary-nav a {
+        border-bottom: none;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-header-flex {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Part 3B: Desktop Breakpoint (min-width: 1100px) */
+@media (min-width: 1100px) {
+    h1 {
+        font-size: 2.85rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
